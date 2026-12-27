@@ -1,5 +1,5 @@
 FROM dunglas/frankenphp:php8.3
 WORKDIR /app
-COPY public/ /app/public/
+COPY RUN rm -rf /app/public
 RUN printf 'post_max_size=32M\nmemory_limit=256M\n' > "$PHP_INI_DIR/conf.d/mall.ini"
 CMD ["sh","-c","SERVER_NAME=:${PORT:-8080} exec frankenphp run --config /etc/frankenphp/Caddyfile"]
